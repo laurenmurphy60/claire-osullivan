@@ -261,14 +261,16 @@ export const social = {
   heading: "Follow the journey.",
   copy: "From the field to the moments in between. Follow along for baseball, training, competition and everything that comes with the game.",
   cta: "Follow on Instagram",
-  // Six placeholder tiles. Swap for real posts or an embed later.
-  tiles: [
-    { caption: "Game day" },
-    { caption: "Bullpen" },
-    { caption: "Training" },
-    { caption: "On the road" },
-    { caption: "Coaching" },
-    { caption: "Off the field" },
+  // Hand-picked posts shown as official Instagram embeds (Home page).
+  // To swap one: copy the post's link (Share > Copy link), drop everything
+  // from "?" onwards, and paste it here. Posts must stay public.
+  posts: [
+    "https://www.instagram.com/p/Df3flafCGXv/",
+    "https://www.instagram.com/p/Dda7LKCEx9M/",
+    "https://www.instagram.com/reel/DfjcFRpu167/",
+    "https://www.instagram.com/reel/DgeQfqduAAV/",
+    "https://www.instagram.com/reel/DgUbEbXTX1e/",
+    "https://www.instagram.com/p/DgDvSYYk8x-/",
   ],
 };
 
@@ -313,10 +315,6 @@ export const images = {
     { src: "/images/next-up-media.jpg", alt: "Featured media", label: "Media photograph" },
     { src: "/images/next-up-partnership.jpg", alt: "Partnership announcement", label: "Partnership photograph" },
   ],
-  instagram: [1, 2, 3, 4, 5, 6].map((n) => ({
-    src: `/images/instagram-${n}.jpg`,
-    label: `Instagram photograph ${n}`,
-  })),
   aboutLead: { src: "/images/about-lead.jpg", alt: "Claire O'Sullivan", label: "About: lead photograph" },
   aboutPortrait: { src: "/images/about-portrait.jpg", alt: "Portrait of Claire O'Sullivan", label: "Portrait photograph" },
   careerLead: { src: "/images/career-lead.jpg", alt: "Claire O'Sullivan pitching in competition", label: "Career: lead photograph" },

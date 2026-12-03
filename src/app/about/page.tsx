@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
-import { Social } from "@/components/home/Social";
 import { images } from "@/content/site";
 import { Button, Eyebrow, Reveal } from "@/design-system";
 import { Photo } from "@/design-system/components/Photo";
@@ -74,8 +73,6 @@ export default function AboutPage() {
           </ol>
         </div>
       </section>
-
-      <Social tone="light" />
     </>
   );
 }

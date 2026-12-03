@@ -53,15 +53,111 @@ export const experience = {
   heading: "Professional experience",
   copy: "Experience competing in professional baseball environments in the United States and Japan. Different leagues, different cultures, the same standard every time she takes the mound.",
   regions: [
-    { name: "USA", detail: "[Team / league to be confirmed]" },
-    { name: "Japan", detail: "[Team / league to be confirmed]" },
+    { name: "USA", detail: "New York Heights · WPBL" },
+    { name: "Japan", detail: "Zenko Beams · Kyushu Honeys" },
   ],
   stats: [
-    { value: "[00]", label: "Seasons", placeholder: true },
-    { value: "[00]", label: "Appearances", placeholder: true },
-    { value: "[00]", label: "Countries played", placeholder: true },
+    { value: "3", label: "Countries played" },
+    { value: "3×", label: "Women's World Cups" },
+    { value: "4×", label: "National titles" },
   ],
 };
+
+/*
+ * Career content, as supplied by Claire (Dec 2026). Newest first.
+ * `copy` is optional: leave it empty rather than guess.
+ */
+export const timeline = [
+  {
+    start: "2026",
+    end: "Present",
+    place: "United States",
+    title: "New York Heights",
+    copy: "Women's Professional Baseball League (WPBL). One of the first Australians signed to play in the league.",
+  },
+  {
+    start: "2025",
+    end: "Present",
+    place: "Japan",
+    title: "Zenko Beams",
+    copy: "Japanese national championship winner.",
+  },
+  { start: "2023", end: "2024", place: "Japan", title: "Kyushu Honeys", copy: "" },
+  {
+    start: "2020",
+    end: "Present",
+    place: "Australia",
+    title: "Eastern Suburbs Dolphins",
+    copy: "Eight-time club MVP.",
+  },
+  { start: "2012", end: "2024", place: "Australia", title: "Woy Woy Wolves Baseball Club", copy: "" },
+  { start: "2011", end: "2020", place: "Australia", title: "Greenway Giants Baseball Club", copy: "" },
+];
+
+// Ordered by prestige: international and professional first, then national, state and club.
+export const highlights = [
+  {
+    stat: "WPBL",
+    title: "One of the first Australians signed to the Women's Professional Baseball League",
+    detail: "New York Heights, USA",
+  },
+  { stat: "3×", title: "Women's World Cup", detail: "Australian team member" },
+  { stat: "2010", title: "Australian Women's Baseball Squad", detail: "Squad member since 2010" },
+  { stat: "1×", title: "Japanese national champion", detail: "Zenko Beams" },
+  { stat: "3×", title: "Australian national champion", detail: "Australian National Championship" },
+  { stat: "MVP", title: "Australian National Championship", detail: "Most valuable player" },
+  { stat: "1×", title: "Australian National Championship hitting award", detail: "Australian National Championship" },
+  { stat: "MVP", title: "U18 Australian Girls team", detail: "Most valuable player" },
+  {
+    stat: "4×",
+    title: "NSW Women's Baseball League awards",
+    detail: "MVP, hitting award and shortstop of the year",
+  },
+  { stat: "8×", title: "Eastern Suburbs Dolphins MVP", detail: "Club most valuable player" },
+];
+
+export const media = [
+  {
+    kind: "Article",
+    source: "Nine.com.au",
+    date: "August 2026",
+    title: "Australians drop everything to join first women's professional baseball league",
+    copy: "Claire is among the Australians featured on joining the new professional league in the United States.",
+    href: "https://www.nine.com.au/sport/news-womens-professional-baseball-league-usa-australian-players-interview-exclusive-20260819-p60pv0.html",
+  },
+  {
+    kind: "Podcast",
+    source: "Women's Baseball: The Inside Pitch",
+    date: "Season 6, Episode 4",
+    title: "Claire O'Sullivan",
+    copy: "Claire talks growing up in regional NSW, her national team debut and comeback, and playing in Japan with the Kyushu Honeys.",
+    href: "https://www.womensbaseball.me/blog/podcast-szn6-ep4-claire-osullivan",
+  },
+  {
+    kind: "Article",
+    source: "Baseball.com.au",
+    date: "July 2025",
+    title: "O'Sullivan sisters, Elodie & Claire, sign on to play in Japan",
+    copy: "Claire and her sister Elodie sign with different Japanese clubs ahead of the 2025 All Japan Women's Baseball Championship.",
+    href: "https://baseball.com.au/news/osullivanjapn/",
+  },
+  {
+    kind: "Article",
+    source: "Baseball NSW",
+    date: "2025",
+    title: "Claire and Elodie O'Sullivan to compete in Japan Women's Baseball Championship",
+    copy: "Baseball NSW on the sisters heading to Japan's national women's championship.",
+    href: "https://www.baseballnsw.com.au/news/claire-elodie-osullivan-compete-japan-womens-baseball-championship/",
+  },
+  {
+    kind: "Video",
+    source: "Facebook",
+    date: "",
+    title: "Video reel",
+    copy: "Watch the reel on Facebook.",
+    href: "https://www.facebook.com/reel/1046703338183881",
+  },
+];
 
 export const coaching = {
   eyebrow: "Private coaching",
@@ -107,10 +203,10 @@ export const nextUp = {
     },
     {
       kind: "Featured media",
-      title: "[Interview / feature title]",
-      meta: "[Publication]",
-      copy: "Placeholder for a featured interview, podcast or article.",
-      href: "/about",
+      title: "Australians drop everything to join first women's professional baseball league",
+      meta: "Nine.com.au · August 2026",
+      copy: "Claire is among the Australians featured on joining the new professional league in the United States.",
+      href: "/career#media",
     },
     {
       kind: "Partnerships",

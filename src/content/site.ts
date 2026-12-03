@@ -38,7 +38,6 @@ export const hero = {
   // "Different game. Same drive."
   // "Built for the big moments."
   copy: "Professional baseball player. Competitor. Coach. Always working towards the next level.",
-  primaryCta: { label: "Explore my journey", href: "/career" },
   secondaryCta: { label: "Coaching enquiries", href: "/contact#coaching" },
   image: {
     src: "/images/claire-osullivan-hero.jpg",

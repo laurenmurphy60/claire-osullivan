@@ -20,7 +20,7 @@ export function Social({ tone = "dark" }: { tone?: "dark" | "light" }) {
     >
       <div className="container-page relative grid gap-14 lg:grid-cols-12 lg:gap-grid">
         <Reveal className="flex flex-col lg:col-span-4">
-          <Eyebrow index="04">Instagram</Eyebrow>
+          <Eyebrow index="02">Instagram</Eyebrow>
           <h2 id="social-title" className="type-display mt-8 text-h2 text-strong">
             {social.heading.replace(".", "")}
             <span aria-hidden="true" className="text-blue-500">.</span>

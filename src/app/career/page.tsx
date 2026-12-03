@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Experience } from "@/components/home/Experience";
-import { NextUp } from "@/components/home/NextUp";
 import { highlights, images, media, timeline } from "@/content/site";
 import { ArrowIcon, Eyebrow, Reveal } from "@/design-system";
 
@@ -115,7 +114,7 @@ export default function CareerPage() {
         </div>
       </section>
 
-      <NextUp />
+      {/* Hidden for now: "What's next / On deck" (NextUp). */}
     </>
   );
 }

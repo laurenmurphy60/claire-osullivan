@@ -17,7 +17,7 @@ export const site = {
     handle: "@claire.osullivan18",
     url: "https://www.instagram.com/claire.osullivan18/",
   },
-  contactEmail: "[enquiries@domain]", // PLACEHOLDER
+  contactEmail: "claire.osullivan18@hotmail.com",
 };
 
 export const nav = [

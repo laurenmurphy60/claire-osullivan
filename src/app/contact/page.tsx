@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { enquiries, images, site } from "@/content/site";
-import { InstagramIcon, PlaceholderTag, Reveal } from "@/design-system";
+import { InstagramIcon, Reveal } from "@/design-system";
 
 export const metadata: Metadata = { title: "Contact" };
 
@@ -17,6 +17,7 @@ export default function ContactPage() {
         }
         intro="Coaching, partnerships or media. Pick the right lane and Claire will come back to you."
         image={images.contactLead}
+        placeholder={false}
       />
 
       <section className="tone-light section-y">
@@ -43,13 +44,12 @@ export default function ContactPage() {
           <Reveal className="lg:col-span-4 lg:col-start-9">
             <div className="border-t-2 border-blue-500 pt-8">
               <p className="type-label text-muted">Enquiries</p>
-              <p className="type-display mt-5 break-words text-h3 text-strong">{site.contactEmail}</p>
-              <div className="mt-5">
-                <PlaceholderTag>Contact details to be confirmed</PlaceholderTag>
-              </div>
-              <p className="mt-8 text-sm text-muted">
-                A contact form can be added here once an email or form service is chosen.
-              </p>
+              <a
+                href={`mailto:${site.contactEmail}`}
+                className="type-heading mt-5 block break-all text-xl text-strong transition-colors hover:text-accent"
+              >
+                <span className="link-draw">{site.contactEmail}</span>
+              </a>
               <a
                 href={site.instagram.url}
                 target="_blank"

@@ -62,10 +62,7 @@ export function Hero() {
           <p className="type-heading text-h3 text-white md:col-span-4">{hero.tagline}</p>
           <p className="max-w-[28rem] text-base text-white/70 md:col-span-4">{hero.copy}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-4 md:justify-end">
-            <Button href={hero.primaryCta.href} size="lg" arrow>
-              {hero.primaryCta.label}
-            </Button>
-            <Button href={hero.secondaryCta.href} variant="ghost" arrow>
+            <Button href={hero.secondaryCta.href} size="lg" arrow>
               {hero.secondaryCta.label}
             </Button>
           </div>

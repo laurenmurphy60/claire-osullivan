@@ -13,7 +13,7 @@ export function Coaching() {
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-grid">
           <div className="flex flex-col justify-between gap-12 lg:col-span-7">
             <Reveal>
-              <Eyebrow index="02">{coaching.eyebrow}</Eyebrow>
+              <Eyebrow index="01">{coaching.eyebrow}</Eyebrow>
               <h2 id="coaching-title" className="type-display mt-8 text-h2 text-strong">
                 {words.map((word, i) => (
                   <span key={word} className={`block ${i === words.length - 1 ? "text-accent" : ""}`}>

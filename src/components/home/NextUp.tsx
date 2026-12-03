@@ -12,7 +12,7 @@ export function NextUp() {
       <div className="container-page">
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <Eyebrow index="03">{nextUp.eyebrow}</Eyebrow>
+            <Eyebrow index="02">{nextUp.eyebrow}</Eyebrow>
             <h2 id="nextup-title" className="type-display mt-8 text-h2 text-strong">
               {nextUp.heading}
             </h2>

@@ -1,5 +1,5 @@
 import { experience } from "@/content/site";
-import { Eyebrow, PlaceholderTag, Reveal } from "@/design-system";
+import { Eyebrow, Reveal } from "@/design-system";
 
 export function Experience() {
   return (
@@ -34,10 +34,7 @@ export function Experience() {
 
         {/* Numbers */}
         <Reveal className="mt-24 md:mt-36">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <p className="type-label text-muted">Career numbers</p>
-            <PlaceholderTag>Unverified, to be confirmed</PlaceholderTag>
-          </div>
+          <p className="type-label text-muted">Career numbers</p>
           <dl className="mt-8 grid grid-cols-3 gap-grid">
             {experience.stats.map((stat) => (
               <div key={stat.label} className="flex flex-col-reverse justify-end border-t border-line/15 pt-6">

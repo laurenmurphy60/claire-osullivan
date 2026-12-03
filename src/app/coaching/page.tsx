@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Coaching } from "@/components/home/Coaching";
-import { images } from "@/content/site";
-import { Button, Eyebrow, PlaceholderTag, Reveal } from "@/design-system";
+import { coaching, images } from "@/content/site";
+import { Button, Eyebrow, Reveal } from "@/design-system";
 
 export const metadata: Metadata = { title: "Coaching" };
-
-// PLACEHOLDER formats: confirm with Claire before launch.
-const formats = [
-  { title: "One-on-one", copy: "[Placeholder: session length, location and what's covered.]" },
-  { title: "Small group", copy: "[Placeholder: group size and focus.]" },
-  { title: "Development block", copy: "[Placeholder: multi-week programme details.]" },
-];
 
 export default function CoachingPage() {
   return (
@@ -20,26 +13,25 @@ export default function CoachingPage() {
         eyebrow="Coaching"
         title={
           <>
-            Private baseball <span className="text-accent">coaching.</span>
+            Baseball <span className="text-accent">coaching.</span>
           </>
         }
-        intro="Pitching, hitting and fielding: technique, performance and the mental side of the game, coached by a professional player."
+        intro="1:1, group and team sessions in pitching, hitting and fielding, coached by a professional player."
         image={images.coachingLead}
+        placeholder={false}
       />
 
-      <Coaching />
-
-      <section className="tone-light section-y">
+      {/* Session formats first, so 1:1, groups and teams are clear straight away */}
+      <section aria-labelledby="formats-title" className="tone-light section-y">
         <div className="container-page">
-          <Reveal className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Eyebrow>Sessions</Eyebrow>
-              <h2 className="type-display mt-8 text-h2 text-strong">How it works</h2>
-            </div>
-            <PlaceholderTag>Formats and pricing to be confirmed</PlaceholderTag>
+          <Reveal>
+            <Eyebrow>Sessions</Eyebrow>
+            <h2 id="formats-title" className="type-display mt-8 text-h2 text-strong">
+              1:1, groups and teams
+            </h2>
           </Reveal>
           <ol className="mt-16 grid border-t border-line/15 md:grid-cols-3">
-            {formats.map((f, i) => (
+            {coaching.formats.map((f, i) => (
               <Reveal
                 as="li"
                 key={f.title}
@@ -59,6 +51,8 @@ export default function CoachingPage() {
           </div>
         </div>
       </section>
+
+      <Coaching />
     </>
   );
 }

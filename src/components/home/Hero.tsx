@@ -65,7 +65,7 @@ export function Hero() {
             <Button href={hero.primaryCta.href} size="lg" arrow>
               {hero.primaryCta.label}
             </Button>
-            <Button href={hero.secondaryCta.href} variant="ghost" arrow>
+            <Button href={hero.secondaryCta.href} size="lg" arrow>
               {hero.secondaryCta.label}
             </Button>
           </div>

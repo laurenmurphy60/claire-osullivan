@@ -10,7 +10,7 @@ export default function HomePage() {
           Experience and WideImage and add <Experience /> and <WideImage {...images.homeWide} /> here. */}
       <Coaching />
       {/* Hidden for now: "What's next / On deck" (NextUp). Re-import and add <NextUp /> to restore. */}
-      <Social />
+      <Social tone="light" />
     </>
   );
 }

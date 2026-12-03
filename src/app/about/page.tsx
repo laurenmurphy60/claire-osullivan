@@ -5,7 +5,8 @@ import { images } from "@/content/site";
 import { Button, Eyebrow, Reveal } from "@/design-system";
 import { Photo } from "@/design-system/components/Photo";
 
-export const metadata: Metadata = { title: "About" };
+// Hidden for now: removed from the navigation and kept out of search results.
+export const metadata: Metadata = { title: "About", robots: { index: false, follow: false } };
 
 const values = [
   { title: "Compete", copy: "[Placeholder: what competing means to Claire.]" },

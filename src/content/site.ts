@@ -22,9 +22,10 @@ export const site = {
 
 export const nav = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
+  // About is hidden for now: the page still exists at /about but is unlinked and not indexed.
   { href: "/career", label: "Career" },
   { href: "/coaching", label: "Coaching" },
+  { href: "/sponsorship", label: "Sponsorship" },
   { href: "/contact", label: "Contact" },
 ] as const;
 
@@ -160,9 +161,23 @@ export const media = [
 ];
 
 export const coaching = {
-  eyebrow: "Private coaching",
+  eyebrow: "Coaching",
   heading: "Specialised. Personal. Results-driven.",
-  copy: "One-on-one baseball coaching built around the player in front of her. Lessons drawn from professional dugouts in America and Japan, broken down so they actually stick.",
+  copy: "1:1, group and team coaching built around the players in front of her. Lessons drawn from professional dugouts in America and Japan, broken down so they actually stick.",
+  formats: [
+    {
+      title: "1:1",
+      copy: "Private sessions built entirely around one player: their position, their level and what they want to work on.",
+    },
+    {
+      title: "Groups",
+      copy: "Small-group sessions where players train together on a shared focus, from fundamentals to game situations.",
+    },
+    {
+      title: "Teams",
+      copy: "Sessions for whole teams and clubs, covering pitching, hitting and fielding as a squad.",
+    },
+  ],
   cta: { label: "Book a session", href: "/contact#coaching" },
   disciplines: [
     {
@@ -213,9 +228,33 @@ export const nextUp = {
       title: "[Sponsor announcement]",
       meta: "Partnership",
       copy: "Placeholder for a sponsorship or brand partnership announcement.",
-      href: "/contact#sponsorship",
+      href: "/sponsorship",
     },
   ],
+};
+
+export const sponsorship = {
+  heading: "Back the journey.",
+  copy: "Claire is one of the first Australians signed to the Women's Professional Baseball League, with a career spanning Australia, Japan and the United States. Partners help her compete at the highest level and grow the women's game along the way.",
+  proof: [
+    { stat: "WPBL", label: "One of the first Australians signed" },
+    { stat: "3×", label: "Women's World Cup, Australian team" },
+    { stat: "3", label: "Countries played: Australia, Japan, USA" },
+  ],
+  ways: [
+    { title: "Sponsorship", copy: "Support Claire's season, travel and competition across three countries." },
+    { title: "Equipment & apparel", copy: "Gear, footwear and training equipment used on the field and in coaching sessions." },
+    { title: "Brand partnerships", copy: "Content, appearances and collaborations with brands that share her drive." },
+  ],
+  supportersCopy: "Thank you to the partners backing Claire's career.",
+  // Name shown as text until a logo is supplied. Add `href` to link it.
+  supporters: [{ name: "4D", href: "" }],
+  enquiry: {
+    heading: "Become a sponsor",
+    copy: "Interested in partnering with Claire? Send a short note about your brand and what you have in mind, and she'll come back to you.",
+    cta: "Enquire about sponsorship",
+    subject: "Sponsorship enquiry",
+  },
 };
 
 export const social = {
@@ -237,7 +276,7 @@ export const enquiries = [
   {
     id: "coaching",
     title: "Coaching enquiries",
-    copy: "Private one-on-one sessions in pitching, hitting and fielding. Tell Claire about the player, their level and what they want to work on.",
+    copy: "1:1, group and team sessions in pitching, hitting and fielding. Tell Claire about the player or team, their level and what they want to work on.",
   },
   {
     id: "sponsorship",
@@ -283,4 +322,5 @@ export const images = {
   careerLead: { src: "/images/career-lead.jpg", alt: "Claire O'Sullivan pitching in competition", label: "Career: lead photograph" },
   coachingLead: { src: "/images/coaching-lead.jpg", alt: "Claire O'Sullivan during a coaching session", label: "Coaching: lead photograph" },
   contactLead: { src: "/images/contact-lead.jpg", alt: "Claire O'Sullivan", label: "Contact: lead photograph" },
+  sponsorshipLead: { src: "/images/sponsorship-lead.jpg", alt: "Claire O'Sullivan in competition", label: "Sponsorship: lead photograph" },
 };

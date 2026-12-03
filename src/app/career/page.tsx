@@ -19,6 +19,7 @@ export default function CareerPage() {
         }
         intro="From the United States to Japan, the professional journey so far."
         image={images.careerLead}
+        placeholder={false}
       />
 
       <Experience />

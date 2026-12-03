@@ -5,7 +5,7 @@ import { Wordmark } from "./Wordmark";
 
 const enquiryLinks = [
   { href: "/contact#coaching", label: "Coaching enquiries" },
-  { href: "/contact#sponsorship", label: "Sponsorship enquiries" },
+  { href: "/sponsorship#enquire", label: "Sponsorship enquiries" },
   { href: "/contact#media", label: "Media" },
   { href: "/contact", label: "Contact" },
 ];

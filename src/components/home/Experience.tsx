@@ -1,7 +1,9 @@
-import { experience } from "@/content/site";
 import { Eyebrow, Reveal } from "@/design-system";
+import { getContent } from "@/sanity/content";
 
-export function Experience() {
+export async function Experience() {
+  const { experience } = (await getContent()).career;
+
   return (
     <section aria-labelledby="experience-title" className="tone-light section-y relative overflow-hidden">
       <div className="container-page">
@@ -21,7 +23,7 @@ export function Experience() {
         {/* Regions: oversized solid type */}
         <ul className="mt-24 border-t border-line/15 md:mt-36">
           {experience.regions.map((region, i) => (
-            <Reveal as="li" key={region.name} index={i} className="group border-b border-line/15">
+            <Reveal as="li" key={`${region.name}-${i}`} index={i} className="group border-b border-line/15">
               <div className="flex flex-col gap-2 py-8 md:flex-row md:items-end md:justify-between md:gap-10 md:py-12">
                 <p className="type-display text-[clamp(3rem,5vw,5.5rem)] text-strong transition-colors duration-slow ease-out group-hover:text-accent">
                   {region.name}
@@ -33,17 +35,19 @@ export function Experience() {
         </ul>
 
         {/* Numbers */}
-        <Reveal className="mt-24 md:mt-36">
-          <p className="type-label text-muted">Career numbers</p>
-          <dl className="mt-8 grid grid-cols-3 gap-grid">
-            {experience.stats.map((stat) => (
-              <div key={stat.label} className="flex flex-col-reverse justify-end border-t border-line/15 pt-6">
-                <dt className="type-label mt-3 text-muted">{stat.label}</dt>
-                <dd className="type-display text-h3 text-strong">{stat.value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
+        {experience.stats.length > 0 && (
+          <Reveal className="mt-24 md:mt-36">
+            <p className="type-label text-muted">{experience.statsLabel}</p>
+            <dl className="mt-8 grid grid-cols-3 gap-grid">
+              {experience.stats.map((stat, i) => (
+                <div key={`${stat.label}-${i}`} className="flex flex-col-reverse justify-end border-t border-line/15 pt-6">
+                  <dt className="type-label mt-3 text-muted">{stat.label}</dt>
+                  <dd className="type-display text-h3 text-strong">{stat.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        )}
       </div>
     </section>
   );

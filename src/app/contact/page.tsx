@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
-import { enquiries, site } from "@/content/site";
 import { InstagramIcon, Reveal } from "@/design-system";
+import { getContent } from "@/sanity/content";
 
-export const metadata: Metadata = { title: "Contact" };
+export async function generateMetadata(): Promise<Metadata> {
+  return { title: (await getContent()).contact.header.eyebrow };
+}
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { settings: site, contact } = await getContent();
+  // The ids are the page anchors other links point to (e.g. /contact#coaching).
+  const enquiries = [
+    { id: "coaching", ...contact.enquiries.coaching },
+    { id: "sponsorship", ...contact.enquiries.sponsorship },
+    { id: "media", ...contact.enquiries.media },
+  ];
+
   return (
     <>
-      <PageHeader
-        eyebrow="Contact"
-        title={
-          <>
-            Get in <span className="text-accent">touch.</span>
-          </>
-        }
-        intro="Coaching, partnerships or media. Pick the right lane and Claire will come back to you."
-        placeholder={false}
-      />
+      <PageHeader header={contact.header} label="Contact: lead photograph" />
 
       <section className="tone-light section-y">
         <div className="container-page grid gap-16 lg:grid-cols-12 lg:gap-grid">
@@ -42,7 +43,7 @@ export default function ContactPage() {
 
           <Reveal className="lg:col-span-4 lg:col-start-9">
             <div className="border-t-2 border-blue-500 pt-8">
-              <p className="type-label text-muted">Enquiries</p>
+              <p className="type-label text-muted">{contact.emailLabel}</p>
               <a
                 href={`mailto:${site.contactEmail}`}
                 className="type-heading mt-5 block break-all text-xl text-strong transition-colors hover:text-accent"

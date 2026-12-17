@@ -1,12 +1,20 @@
 import type { CSSProperties } from "react";
-import { hero } from "@/content/site";
 import { Button } from "@/design-system";
 import { Photo } from "@/design-system/components/Photo";
+import { getContent } from "@/sanity/content";
 import { HeroMedia } from "./HeroMedia";
 
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 
-export function Hero() {
+// Crop for the original hero file (mobile, then large screens), tuned so Claire's
+// face stays clear of the headline. Must be literal Tailwind class names. An
+// uploaded hero uses the focus point Claire sets in Sanity instead.
+const ORIGINAL_HERO_POSITION = "object-[48%_30%] lg:object-[62%_35%]";
+
+export async function Hero() {
+  const { hero } = (await getContent()).home;
+  const uploaded = !!hero.image.src && /^https?:\/\//.test(hero.image.src);
+
   return (
     <section
       aria-labelledby="hero-title"
@@ -20,10 +28,11 @@ export function Hero() {
           <Photo
             src={hero.image.src}
             alt={hero.image.alt}
-            label="Hero photograph: the supplied pitching image"
+            label="Hero photograph"
             priority
             className="h-full w-full"
-            imgClassName={`motion-hero-image ${hero.image.objectPositionClass}`}
+            objectPosition={uploaded ? hero.image.objectPosition : undefined}
+            imgClassName={`motion-hero-image ${uploaded ? "" : ORIGINAL_HERO_POSITION}`}
             placeholderClassName="items-end pt-[calc(var(--header-h)+1rem)] md:p-10 md:pt-[calc(var(--header-h)+1.5rem)]"
           />
         </HeroMedia>
@@ -62,8 +71,8 @@ export function Hero() {
           <p className="type-heading text-h3 text-white md:col-span-4">{hero.tagline}</p>
           <p className="max-w-[28rem] text-base text-white/70 md:col-span-4">{hero.copy}</p>
           <div className="flex flex-wrap items-center gap-x-8 gap-y-4 md:col-span-4 md:justify-end">
-            <Button href={hero.secondaryCta.href} size="lg" arrow>
-              {hero.secondaryCta.label}
+            <Button href="/contact#coaching" size="lg" arrow>
+              {hero.ctaLabel}
             </Button>
           </div>
         </div>

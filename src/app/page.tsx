@@ -1,15 +1,22 @@
 import { Hero } from "@/components/home/Hero";
 import { Coaching } from "@/components/home/Coaching";
+import { Experience } from "@/components/home/Experience";
+import { NextUp } from "@/components/home/NextUp";
 import { Social } from "@/components/home/Social";
+import { WideImage } from "@/components/home/WideImage";
+import { getContent } from "@/sanity/content";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { home } = await getContent();
+
   return (
     <>
       <Hero />
-      {/* Hidden for now: "On the field" (Experience) and the wide photo. To restore, re-import
-          Experience and WideImage and add <Experience /> and <WideImage {...images.homeWide} /> here. */}
+      {/* Optional sections: switched on and off in Sanity (Home page). */}
+      {home.showExperience && <Experience />}
+      {home.wideImage.show && <WideImage image={home.wideImage.image} label="Full-width action photograph" />}
       <Coaching />
-      {/* Hidden for now: "What's next / On deck" (NextUp). Re-import and add <NextUp /> to restore. */}
+      {home.nextUp.show && <NextUp />}
       <Social tone="light" />
     </>
   );

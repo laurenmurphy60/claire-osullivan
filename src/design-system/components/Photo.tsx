@@ -3,8 +3,8 @@ import path from "node:path";
 import Image from "next/image";
 
 type Props = {
-  /** Path under /public, e.g. "/images/about-portrait.jpg". */
-  src: string;
+  /** A Sanity CDN URL, or a path under /public, e.g. "/images/about-portrait.jpg". */
+  src?: string;
   alt: string;
   /** Shown on the placeholder until the photo is added. */
   label: string;
@@ -20,9 +20,12 @@ type Props = {
   placeholderClassName?: string;
 };
 
-// Checked at build time. Until a photograph is added at its path, a labelled
-// placeholder renders instead, so no stock or generated image is substituted.
-const exists = (src: string) => fs.existsSync(path.join(process.cwd(), "public", src));
+/**
+ * True when there's a photograph to show: an uploaded (remote) image, or a
+ * file under /public. Local files are checked at build time.
+ */
+export const hasPhoto = (src?: string): src is string =>
+  !!src && (/^https?:\/\//.test(src) || fs.existsSync(path.join(process.cwd(), "public", src)));
 
 /** Photo frame: Claire's photography, or a labelled slot waiting for it. */
 export function Photo({
@@ -40,7 +43,7 @@ export function Photo({
   const motion = `${zoom ? "hover-zoom" : ""} ${imgClassName}`;
   return (
     <div className={`photo-grade relative overflow-hidden bg-ink-800 ${className}`}>
-      {exists(src) ? (
+      {hasPhoto(src) ? (
         <Image
           src={src}
           alt={alt}
@@ -58,7 +61,7 @@ export function Photo({
           className={`media-placeholder absolute inset-0 flex flex-col justify-between p-4 md:p-6 ${motion} ${placeholderClassName}`}
         >
           <span className="type-label text-white/55">{label}</span>
-          <code className="self-start text-[0.6875rem] text-white/35">public{src}</code>
+          {src ? <code className="self-start text-[0.6875rem] text-white/35">public{src}</code> : null}
         </div>
       )}
     </div>

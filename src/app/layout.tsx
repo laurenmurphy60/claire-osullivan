@@ -2,8 +2,11 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, Teko, Ubuntu } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { site } from "@/content/site";
+import { getContent } from "@/sanity/content";
 import "./globals.css";
+
+// Pages are static and refresh from Sanity at most once a minute (see src/sanity/content.ts).
+export const revalidate = 60;
 
 const teko = Teko({
   subsets: ["latin"],
@@ -32,25 +35,40 @@ const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "http://localhost:3000";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: `${site.name} | Professional Baseball Player`,
-    template: `%s | ${site.name}`,
-  },
-  description: site.description,
-  openGraph: {
-    title: site.name,
-    description: site.description,
-    type: "website",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = await getContent();
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: `${settings.name} | ${settings.titleSuffix}`,
+      template: `%s | ${settings.name}`,
+    },
+    description: settings.description,
+    openGraph: {
+      title: settings.name,
+      description: settings.description,
+      type: "website",
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#0a0a0a",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { settings, home, about } = await getContent();
+  const nav = [
+    { href: "/", label: settings.nav.home },
+    // About stays out of the menu (and search results) until Claire switches it on in Sanity.
+    ...(about.visible ? [{ href: "/about", label: settings.nav.about }] : []),
+    { href: "/career", label: settings.nav.career },
+    { href: "/coaching", label: settings.nav.coaching },
+    { href: "/sponsorship", label: settings.nav.sponsorship },
+    { href: "/contact", label: settings.nav.contact },
+  ];
+  const brand = { name: settings.name, firstName: home.hero.firstName, lastName: home.hero.lastName };
+
   return (
     <html
       lang="en"
@@ -62,11 +80,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: "(function(d){d.classList.add('js');setTimeout(function(){if(!d.classList.contains('reveal-ready'))d.classList.remove('js')},2000)})(document.documentElement)" }} />
       </head>
       <body className="flex min-h-screen flex-col">
-        <Header />
+        <Header nav={nav} brand={brand} instagram={settings.instagram} cta={settings.headerCta} />
         <main id="main" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <Footer nav={nav} brand={brand} />
       </body>
     </html>
   );

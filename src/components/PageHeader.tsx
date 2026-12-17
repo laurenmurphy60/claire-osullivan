@@ -1,23 +1,19 @@
-import type { ReactNode } from "react";
 import { Eyebrow, PlaceholderTag, Reveal } from "@/design-system";
-import { Photo } from "@/design-system/components/Photo";
+import { Photo, hasPhoto } from "@/design-system/components/Photo";
+import type { PageHeaderContent } from "@/content/types";
 
-type Image = { src: string; alt: string; label: string };
-
-/** Shared header for inner pages: oversized title band and a lead photograph. */
+/** Shared header for inner pages: oversized title band and an optional lead photograph. */
 export function PageHeader({
-  eyebrow,
-  title,
-  intro,
-  image,
-  placeholder = true,
+  header,
+  label,
+  placeholder = false,
 }: {
-  eyebrow: string;
-  title: ReactNode;
-  intro?: ReactNode;
-  image?: Image;
+  header: PageHeaderContent;
+  /** Placeholder label for the lead photograph slot. */
+  label: string;
   placeholder?: boolean;
 }) {
+  const { eyebrow, title, titleAccent, intro, image } = header;
   return (
     <header className="tone-dark tone-deep relative overflow-hidden pt-[calc(var(--header-h)+5rem)] md:pt-[calc(var(--header-h)+7rem)]">
       <div className="container-page">
@@ -26,6 +22,12 @@ export function PageHeader({
         </div>
         <h1 className="motion-rise type-display mt-6 max-w-[14ch] text-h1 text-strong" style={{ ["--i" as string]: -1 }}>
           {title}
+          {titleAccent ? (
+            <>
+              {title ? " " : null}
+              <span className="text-accent">{titleAccent}</span>
+            </>
+          ) : null}
         </h1>
         <div
           className="motion-rise mt-10 grid gap-6 border-t border-line/15 pt-8 md:grid-cols-12 md:gap-grid"
@@ -40,9 +42,10 @@ export function PageHeader({
         </div>
       </div>
 
-      {image ? (
+      {/* Lead photograph: shown only once one has been added. */}
+      {image && hasPhoto(image.src) ? (
         <Reveal variant="image" className="mt-16 md:mt-24">
-          <Photo {...image} priority className="aspect-[4/3] w-full md:aspect-[21/9]" />
+          <Photo {...image} label={label} priority className="aspect-[4/3] w-full md:aspect-[21/9]" />
         </Reveal>
       ) : (
         <div className="pb-16 md:pb-24" />

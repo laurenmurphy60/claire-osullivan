@@ -1,11 +1,12 @@
 import Link from "next/link";
-import { images, nextUp } from "@/content/site";
-import { ArrowIcon, Eyebrow, PlaceholderTag, Reveal } from "@/design-system";
+import { ArrowIcon, Eyebrow, Reveal } from "@/design-system";
 import { Photo } from "@/design-system/components/Photo";
+import { getContent } from "@/sanity/content";
 
-export function NextUp() {
+export async function NextUp() {
+  const { nextUp } = (await getContent()).home;
   const [feature, ...rest] = nextUp.items;
-  const [featureImage, ...restImages] = images.nextUp;
+  if (!feature) return null;
 
   return (
     <section aria-labelledby="nextup-title" className="tone-light section-y">
@@ -17,16 +18,16 @@ export function NextUp() {
               {nextUp.heading}
             </h2>
           </div>
-          <PlaceholderTag>Dummy content</PlaceholderTag>
         </Reveal>
 
         <div className="mt-20 grid gap-x-grid gap-y-20 md:mt-28 lg:grid-cols-12">
           {/* Feature: large image */}
           <Reveal className="lg:col-span-8">
-            <Link href={feature.href} className="group block">
+            <Link href={feature.href || "/"} className="group block">
               <Reveal variant="image">
                 <Photo
-                  {...featureImage}
+                  {...feature.image}
+                  label={`${feature.kind} photograph`}
                   zoom
                   sizes="(min-width: 1024px) 65vw, 100vw"
                   className="aspect-[4/3] lg:aspect-[16/10]"
@@ -38,7 +39,7 @@ export function NextUp() {
                   <h3 className="type-display mt-4 text-h3 text-strong">
                     <span className="link-draw">{feature.title}</span>
                   </h3>
-                  <p className="type-label mt-4 text-muted">{feature.meta}</p>
+                  {feature.meta ? <p className="type-label mt-4 text-muted">{feature.meta}</p> : null}
                   <p className="mt-4 max-w-md text-muted">{feature.copy}</p>
                 </div>
                 <ArrowIcon className="mt-2 h-6 w-6 shrink-0 text-fg/40 transition-[color,transform] duration-base group-hover:-rotate-45 group-hover:text-accent" />
@@ -49,9 +50,15 @@ export function NextUp() {
           {/* Secondary items, offset down */}
           <div className="flex flex-col gap-14 lg:col-span-4 lg:pt-32">
             {rest.map((item, i) => (
-              <Reveal key={item.kind} index={i + 1}>
-                <Link href={item.href} className="group block">
-                  <Photo {...restImages[i]} zoom sizes="(min-width: 1024px) 30vw, 100vw" className="aspect-[3/2]" />
+              <Reveal key={`${item.title}-${i}`} index={i + 1}>
+                <Link href={item.href || "/"} className="group block">
+                  <Photo
+                    {...item.image}
+                    label={`${item.kind} photograph`}
+                    zoom
+                    sizes="(min-width: 1024px) 30vw, 100vw"
+                    className="aspect-[3/2]"
+                  />
                   <p className="type-label mt-6 text-accent">{item.kind}</p>
                   <h3 className="type-heading mt-3 text-h4 text-strong">
                     <span className="link-draw">{item.title}</span>

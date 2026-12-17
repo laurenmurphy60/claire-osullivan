@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
 import { Experience } from "@/components/home/Experience";
-import { highlights, images, media, timeline } from "@/content/site";
+import { highlights, media, timeline } from "@/content/site";
 import { ArrowIcon, Eyebrow, Reveal } from "@/design-system";
 
 export const metadata: Metadata = { title: "Career" };
@@ -17,7 +17,6 @@ export default function CareerPage() {
           </>
         }
         intro="From the United States to Japan, the professional journey so far."
-        image={images.careerLead}
         placeholder={false}
       />
 

@@ -1,8 +1,12 @@
-import { site, social } from "@/content/site";
 import { Button, Eyebrow, InstagramIcon, Reveal } from "@/design-system";
+import { getContent } from "@/sanity/content";
 import { InstagramEmbeds } from "./InstagramEmbeds";
 
-export function Social({ tone = "dark" }: { tone?: "dark" | "light" }) {
+export async function Social({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  const content = await getContent();
+  const site = content.settings;
+  const social = content.home.social;
+
   return (
     <section
       aria-labelledby="social-title"
@@ -11,9 +15,10 @@ export function Social({ tone = "dark" }: { tone?: "dark" | "light" }) {
       <div className="container-page relative">
         <Reveal className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between lg:gap-grid">
           <div className="max-w-2xl">
-            <Eyebrow index="02">Instagram</Eyebrow>
+            <Eyebrow index="02">{social.eyebrow}</Eyebrow>
             <h2 id="social-title" className="type-display mt-8 text-h2 text-strong">
-              {social.heading.replace(".", "")}
+              {/* The full stop is drawn in the accent colour. */}
+              {social.heading.replace(/\.$/, "")}
               <span aria-hidden="true" className="text-blue-500">.</span>
             </h2>
             <p className="type-lead mt-10 text-muted">{social.copy}</p>
@@ -36,9 +41,11 @@ export function Social({ tone = "dark" }: { tone?: "dark" | "light" }) {
           </div>
         </Reveal>
 
-        <Reveal className="mt-14 lg:mt-20">
-          <InstagramEmbeds posts={social.posts} />
-        </Reveal>
+        {social.posts.length > 0 && (
+          <Reveal className="mt-14 lg:mt-20">
+            <InstagramEmbeds posts={social.posts.filter(Boolean)} />
+          </Reveal>
+        )}
       </div>
     </section>
   );

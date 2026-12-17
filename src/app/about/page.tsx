@@ -1,50 +1,49 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
-import { images } from "@/content/site";
 import { Button, Eyebrow, Reveal } from "@/design-system";
 import { Photo } from "@/design-system/components/Photo";
+import { getContent } from "@/sanity/content";
 
-// Hidden for now: removed from the navigation and kept out of search results.
-export const metadata: Metadata = { title: "About", robots: { index: false, follow: false } };
+// Until Claire switches the page on in Sanity, it stays out of the menu and search results.
+export async function generateMetadata(): Promise<Metadata> {
+  const { about } = await getContent();
+  return {
+    title: about.header.eyebrow,
+    ...(about.visible ? {} : { robots: { index: false, follow: false } }),
+  };
+}
 
-const values = [
-  { title: "Compete", copy: "[Placeholder: what competing means to Claire.]" },
-  { title: "Prepare", copy: "[Placeholder: how she trains and gets ready.]" },
-  { title: "Pass it on", copy: "[Placeholder: why coaching matters to her.]" },
-];
+export default async function AboutPage() {
+  const { about } = await getContent();
+  const { header, portrait, story, values } = about;
+  const [lead, ...paragraphs] = story.paragraphs;
 
-export default function AboutPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="About"
-        title={
-          <>
-            Different game. <span className="text-accent">Same drive.</span>
-          </>
-        }
-        intro="Professional baseball player. Competitor. Coach. Always working towards the next level."
-        image={images.aboutLead}
-      />
+      <PageHeader header={header} label="About: lead photograph" placeholder={!about.visible} />
 
       <section className="tone-light section-y">
         <div className="container-page grid gap-14 lg:grid-cols-12 lg:gap-grid">
           <Reveal variant="image" className="lg:col-span-5">
-            <Photo {...images.aboutPortrait} sizes="(min-width: 1024px) 40vw, 100vw" className="aspect-[4/5]" />
+            <Photo
+              {...portrait}
+              label="Portrait photograph"
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="aspect-[4/5]"
+            />
           </Reveal>
           <Reveal className="lg:col-span-6 lg:col-start-7 lg:pt-24">
-            <Eyebrow>The story</Eyebrow>
-            <h2 className="type-display mt-8 text-h2 text-strong">Where it started</h2>
+            <Eyebrow>{story.eyebrow}</Eyebrow>
+            <h2 className="type-display mt-8 text-h2 text-strong">{story.heading}</h2>
             <div className="mt-10 space-y-6 text-lg text-muted">
-              <p className="type-lead text-fg">
-                [Placeholder biography: where Claire grew up, how she found baseball and the path that led her to the professional game.]
-              </p>
-              <p>[Placeholder: her experience playing professionally in the United States and Japan, and what each taught her.]</p>
-              <p>[Placeholder: what drives her now, on the field and as a coach.]</p>
+              {lead ? <p className="type-lead text-fg">{lead}</p> : null}
+              {paragraphs.map((p, i) => (
+                <p key={i}>{p}</p>
+              ))}
             </div>
             <div className="mt-12">
               <Button href="/career" arrow>
-                See the career
+                {story.cta}
               </Button>
             </div>
           </Reveal>
@@ -54,14 +53,14 @@ export default function AboutPage() {
       <section className="tone-dark section-y">
         <div className="container-page">
           <Reveal>
-            <Eyebrow>What matters</Eyebrow>
-            <h2 className="type-display mt-8 text-h2 text-strong">On and off the field</h2>
+            <Eyebrow>{values.eyebrow}</Eyebrow>
+            <h2 className="type-display mt-8 text-h2 text-strong">{values.heading}</h2>
           </Reveal>
           <ol className="mt-20 border-t md:mt-28 border-line/15">
-            {values.map((v, i) => (
+            {values.items.map((v, i) => (
               <Reveal
                 as="li"
-                key={v.title}
+                key={`${v.title}-${i}`}
                 index={i}
                 className="grid gap-4 border-b border-line/15 py-12 md:py-14 md:grid-cols-[5rem_1fr_1fr] md:items-baseline md:gap-10"
               >

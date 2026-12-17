@@ -17,3 +17,7 @@ out
 # misc
 .DS_Store
 *.log
+
+# Sanity Studio
+studio/dist
+.sanity

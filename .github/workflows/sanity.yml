@@ -1,0 +1,76 @@
+# Publishes the Sanity editor (https://claireosullivan.sanity.studio) and loads
+# the starting content whenever studio/ changes on main. Can also be run by hand
+# from the Actions tab ("Run workflow").
+#
+# Needs two repository secrets (Settings › Secrets and variables › Actions):
+#   SANITY_DEPLOY_TOKEN  a Sanity token with "Deploy Studio" permission
+#   SANITY_WRITE_TOKEN   a Sanity token with "Editor" permission
+# Each job is skipped, with a warning, until its secret is added.
+
+name: Sanity
+
+on:
+  push:
+    branches: [main]
+    paths: ["studio/**", ".github/workflows/sanity.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sanity
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Check tokens
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.tokens.outputs.deploy }}
+      write: ${{ steps.tokens.outputs.write }}
+    steps:
+      - id: tokens
+        env:
+          DEPLOY: ${{ secrets.SANITY_DEPLOY_TOKEN }}
+          WRITE: ${{ secrets.SANITY_WRITE_TOKEN }}
+        run: |
+          if [ -n "$DEPLOY" ]; then echo "deploy=yes" >> "$GITHUB_OUTPUT"; else echo "::warning::SANITY_DEPLOY_TOKEN isn't set, so the editor wasn't published."; fi
+          if [ -n "$WRITE" ]; then echo "write=yes" >> "$GITHUB_OUTPUT"; else echo "::warning::SANITY_WRITE_TOKEN isn't set, so the starting content wasn't loaded."; fi
+
+  deploy:
+    name: Publish the editor
+    needs: check
+    if: needs.check.outputs.deploy == 'yes'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx sanity deploy --yes
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_DEPLOY_TOKEN }}
+
+  content:
+    name: Load starting content
+    needs: check
+    if: needs.check.outputs.write == 'yes'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: studio
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      # --missing: only creates pages that don't exist yet, so Claire's edits are never overwritten.
+      - run: npx sanity dataset import seed/content.ndjson production --missing
+        env:
+          SANITY_AUTH_TOKEN: ${{ secrets.SANITY_WRITE_TOKEN }}

@@ -3,11 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { nav, site } from "@/content/site";
 import { Button, CloseIcon, InstagramIcon, MenuIcon } from "@/design-system";
-import { Wordmark } from "./Wordmark";
+import { Wordmark, type Brand } from "./Wordmark";
 
-export function Header() {
+type Props = {
+  nav: { href: string; label: string }[];
+  brand: Brand;
+  instagram: { handle: string; url: string };
+  /** "Get in touch" button label. */
+  cta: string;
+};
+
+export function Header({ nav, brand, instagram, cta }: Props) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -60,7 +67,7 @@ export function Header() {
       </a>
 
       <div className="container-page flex h-header items-center justify-between gap-6">
-        <Wordmark />
+        <Wordmark brand={brand} />
 
         <nav aria-label="Primary" className="hidden items-center gap-8 lg:flex">
           <ul className="flex items-center gap-7">
@@ -77,15 +84,15 @@ export function Header() {
             ))}
           </ul>
           <a
-            href={site.instagram.url}
+            href={instagram.url}
             target="_blank"
             rel="noopener noreferrer"
             className="text-white/65 transition-colors duration-fast hover:text-blue-400"
           >
-            <InstagramIcon title={`${site.name} on Instagram`} />
+            <InstagramIcon title={`${brand.name} on Instagram`} />
           </a>
           <Button href="/contact" size="md">
-            Get in touch
+            {cta}
           </Button>
         </nav>
 
@@ -125,15 +132,15 @@ export function Header() {
           </nav>
           <div className="mt-10 flex flex-col gap-4">
             <Button href="/contact" size="lg" arrow>
-              Get in touch
+              {cta}
             </Button>
             <a
-              href={site.instagram.url}
+              href={instagram.url}
               target="_blank"
               rel="noopener noreferrer"
               className="type-label flex items-center justify-center gap-3 py-3 text-white/70"
             >
-              <InstagramIcon /> {site.instagram.handle}
+              <InstagramIcon /> {instagram.handle}
             </a>
           </div>
         </div>

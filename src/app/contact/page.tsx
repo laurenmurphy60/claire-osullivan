@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
-import { enquiries, images, site } from "@/content/site";
+import { enquiries, site } from "@/content/site";
 import { InstagramIcon, Reveal } from "@/design-system";
 
 export const metadata: Metadata = { title: "Contact" };
@@ -16,7 +16,6 @@ export default function ContactPage() {
           </>
         }
         intro="Coaching, partnerships or media. Pick the right lane and Claire will come back to you."
-        image={images.contactLead}
         placeholder={false}
       />
 

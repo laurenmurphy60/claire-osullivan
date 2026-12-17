@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/PageHeader";
-import { images, site, sponsorship } from "@/content/site";
+import { site, sponsorship } from "@/content/site";
 import { Button, Eyebrow, PlaceholderTag, Reveal } from "@/design-system";
 
 export const metadata: Metadata = { title: "Sponsorship" };
@@ -22,7 +22,6 @@ export default function SponsorshipPage() {
           </>
         }
         intro="Partner with one of the first Australians in the Women's Professional Baseball League."
-        image={images.sponsorshipLead}
         placeholder={false}
       />
 
